@@ -522,8 +522,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Para quién</span>
-      <h2>Lo que más vemos a diario en el Alto Paraná</h2>
-      <p>No le vendemos "a todo el mundo" (ese es el error que no cometemos). Nos especializamos en rubros que conocemos de cerca.</p>
+      <h2>Lo que más vemos a diario, en todo el Paraguay</h2>
+      <p>No le vendemos "a todo el mundo" (ese es el error que no cometemos). Nos especializamos en rubros que conocemos de cerca. Trabajamos 100% online con negocios de todo el Paraguay: diagnóstico, avances, capacitación y soporte a distancia, así que da igual si tu negocio está en Asunción, CdeE o el Chaco.</p>
     </div>
     <div class="chips">
       <span class="chip">Supermercados y tiendas</span>
@@ -560,7 +560,11 @@
       </details>
       <details>
         <summary>¿Cómo pago?</summary>
-        <div class="a">50% al arrancar, 50% a la entrega. Por transferencia, QR o tarjeta (Pagopar). Siempre con factura electrónica con IVA, todo en orden ante el fisco.</div>
+        <div class="a">50% al arrancar, 50% a la entrega. Por transferencia o QR. Siempre con factura electrónica con IVA, todo en orden ante el fisco.</div>
+      </details>
+      <details>
+        <summary>¿Trabajan solo en el Alto Paraná?</summary>
+        <div class="a">No. Nuestra base es Encarnación, pero trabajamos con negocios de todo el Paraguay de forma 100% online: el diagnóstico es por videollamada, ves los avances semanales por link, la capacitación es a distancia y el soporte es por WhatsApp. Estar en otra ciudad no cambia nada.</div>
       </details>
       <details>
         <summary>¿Y si mi negocio crece y necesito más?</summary>
@@ -612,6 +616,339 @@
     </div>
   </div>
 </footer>
+
+<!-- ===== Chatbot Forja Digital ===== -->
+<style>
+  #fdChat { position: fixed; right: 18px; bottom: 18px; z-index: 9999; font-family: inherit; }
+  #fdChatToggle {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #C8F542; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(200,245,66,.35), 0 2px 6px rgba(0,0,0,.4);
+    position: relative; transition: transform .2s ease;
+  }
+  #fdChatToggle:hover { transform: scale(1.06); }
+  #fdChatToggle svg { display: block; }
+  #fdChatToggle .fd-close { display: none; }
+  #fdChat.open #fdChatToggle .fd-open { display: none; }
+  #fdChat.open #fdChatToggle .fd-close { display: block; }
+  #fdChatPulse {
+    position: absolute; inset: 0; border-radius: 50%;
+    animation: fdPulse 2.4s ease-out infinite; pointer-events: none;
+  }
+  #fdChat.open #fdChatPulse { display: none; }
+  @keyframes fdPulse {
+    0% { box-shadow: 0 0 0 0 rgba(200,245,66,.45); }
+    70% { box-shadow: 0 0 0 16px rgba(200,245,66,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,245,66,0); }
+  }
+  #fdTeaser {
+    position: absolute; right: 74px; bottom: 6px;
+    background: #111827; color: #E5E7EB; border: 1px solid rgba(200,245,66,.4);
+    font-size: 13.5px; line-height: 1.35; padding: 10px 14px;
+    border-radius: 12px 12px 2px 12px; max-width: min(220px, calc(100vw - 100px));
+    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    opacity: 0; transform: translateY(6px); transition: all .3s ease; pointer-events: none;
+  }
+  #fdTeaser.show { opacity: 1; transform: translateY(0); pointer-events: auto; cursor: pointer; }
+  #fdPanel {
+    position: absolute; right: 0; bottom: 78px;
+    width: min(380px, calc(100vw - 36px));
+    height: min(560px, calc(100vh - 110px));
+    background: #0D1424; border: 1px solid rgba(200,245,66,.25);
+    border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.55);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  #fdChat.open #fdPanel { display: flex; animation: fdIn .25s ease; }
+  @keyframes fdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  #fdHead {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; background: #0A0F1E;
+    border-bottom: 1px solid rgba(200,245,66,.18);
+  }
+  #fdAvatar {
+    width: 40px; height: 40px; border-radius: 50%; flex: none;
+    background: #C8F542; color: #0A0F1E;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  #fdHeadTitle { font-weight: 700; color: #F3F4F6; font-size: 15px; }
+  #fdHeadSub { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9CA3AF; margin-top: 2px; }
+  #fdHeadSub .fd-dot { width: 7px; height: 7px; border-radius: 50%; background: #C8F542; display: inline-block; }
+  #fdBody {
+    flex: 1; overflow-y: auto; padding: 16px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: radial-gradient(circle at 20% 0%, rgba(200,245,66,.05), transparent 40%), #0D1424;
+  }
+  #fdBody::-webkit-scrollbar { width: 6px; }
+  #fdBody::-webkit-scrollbar-thumb { background: rgba(200,245,66,.3); border-radius: 3px; }
+  .fd-msg { max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
+  .fd-msg.bot { align-self: flex-start; background: #1A2334; color: #E5E7EB; border-bottom-left-radius: 4px; }
+  .fd-msg.user { align-self: flex-end; background: #C8F542; color: #0A0F1E; font-weight: 600; border-bottom-right-radius: 4px; }
+  .fd-typing { display: flex; gap: 5px; align-items: center; padding: 14px 14px; }
+  .fd-typing span { width: 7px; height: 7px; border-radius: 50%; background: #6B7280; animation: fdBlink 1.2s infinite ease-in-out; }
+  .fd-typing span:nth-child(2) { animation-delay: .15s; }
+  .fd-typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes fdBlink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+  .fd-chip {
+    background: transparent; border: 1px solid rgba(200,245,66,.55); color: #C8F542;
+    border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer;
+    transition: background .15s ease, color .15s ease; font-family: inherit;
+  }
+  .fd-chip:hover { background: #C8F542; color: #0A0F1E; }
+  .fd-wa-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #25D366; color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 999px;
+    transition: filter .15s ease;
+  }
+  .fd-wa-btn:hover { filter: brightness(1.08); }
+  #fdFoot {
+    display: flex; gap: 8px; padding: 12px;
+    border-top: 1px solid rgba(200,245,66,.18); background: #0A0F1E;
+  }
+  #fdInput {
+    flex: 1; background: #1A2334; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; color: #F3F4F6; padding: 10px 12px;
+    font-size: 14px; font-family: inherit; outline: none; min-width: 0;
+  }
+  #fdInput::placeholder { color: #6B7280; }
+  #fdInput:focus { border-color: rgba(200,245,66,.6); }
+  #fdSend {
+    background: #C8F542; border: none; border-radius: 10px; width: 42px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none;
+  }
+</style>
+
+<div id="fdChat">
+  <div id="fdTeaser">¿Tenés dudas? Acá te respondo al toque.</div>
+  <div id="fdPanel" role="dialog" aria-label="Asistente Forja Digital">
+    <div id="fdHead">
+      <div id="fdAvatar">F</div>
+      <div>
+        <div id="fdHeadTitle">Forja · Asistente</div>
+        <div id="fdHeadSub"><span class="fd-dot"></span> En línea</div>
+      </div>
+    </div>
+    <div id="fdBody" aria-live="polite"></div>
+    <form id="fdFoot">
+      <input id="fdInput" type="text" placeholder="Escribí tu duda…" autocomplete="off">
+      <button id="fdSend" type="submit" aria-label="Enviar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A0F1E"><path d="M3.4 20.4l17.4-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.5.3-1.4 1.1l1.2 6.3L13 12l-9.8 1 1.2 6.3c.1.8.9 1.4 1.6 1.1z"/></svg>
+      </button>
+    </form>
+  </div>
+  <button id="fdChatToggle" aria-label="Abrir chat">
+    <span id="fdChatPulse"></span>
+    <svg class="fd-open" width="30" height="30" viewBox="0 0 24 24" fill="none">
+      <path d="M4 5.5C4 4.1 5.1 3 6.5 3h11C18.9 3 20 4.1 20 5.5v9c0 1.4-1.1 2.5-2.5 2.5H9.2l-3.9 3.2c-.7.6-1.8.1-1.8-.8V5.5z" fill="#0A0F1E"/>
+      <circle cx="8.5" cy="10" r="1.3" fill="#C8F542"/>
+      <circle cx="12" cy="10" r="1.3" fill="#C8F542"/>
+      <circle cx="15.5" cy="10" r="1.3" fill="#C8F542"/>
+    </svg>
+    <svg class="fd-close" width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M6 6l12 12M18 6L6 18" stroke="#0A0F1E" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function () {
+  var chat = document.getElementById('fdChat');
+  var toggle = document.getElementById('fdChatToggle');
+  var body = document.getElementById('fdBody');
+  var input = document.getElementById('fdInput');
+  var form = document.getElementById('fdFoot');
+  var teaser = document.getElementById('fdTeaser');
+  var started = false;
+  var busy = false;
+
+  var WA = 'https://wa.me/595991945969?text=Hola!%20Vengo%20de%20la%20web%20de%20Forja%20Digital%20y%20quiero%20pedir%20un%20presupuesto';
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function rich(s) { return esc(s).replace(/\n/g, '<br>'); }
+  function scrollDown() { body.scrollTop = body.scrollHeight; }
+
+  function addMsg(html, who) { var m = el('div', 'fd-msg ' + who, html); body.appendChild(m); scrollDown(); return m; }
+  function addTyping() {
+    var t = el('div', 'fd-msg bot fd-typing');
+    t.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(t); scrollDown(); return t;
+  }
+  function addChips(items) {
+    var wrap = el('div', 'fd-chips');
+    items.forEach(function (it) {
+      var b = el('button', 'fd-chip');
+      b.type = 'button'; b.textContent = it.label;
+      b.addEventListener('click', function () { choose(it); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap); scrollDown();
+  }
+  function addWaBtn() {
+    var wrap = el('div', 'fd-chips');
+    var a = el('a', 'fd-wa-btn');
+    a.href = WA; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.83 14.12c-.25.7-1.45 1.34-2.02 1.42-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.68-.62-2.95-1.28-4.88-4.25-5.03-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.43-.07.67.51.25.6.84 2.06.91 2.21.08.15.13.33.03.53-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.16 1.02 2.15 1.33 2.45 1.48.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.07.13.07.72-.18 1.42z"/></svg> Abrir WhatsApp';
+    wrap.appendChild(a);
+    body.appendChild(wrap); scrollDown();
+  }
+
+  var MENU = [
+    { label: 'Sistema de gestión', to: 'gestion' },
+    { label: 'Sitio web', to: 'sitio' },
+    { label: 'Tienda online', to: 'tienda' },
+    { label: 'App para mi equipo', to: 'apps' },
+    { label: 'Precios', to: 'precios' },
+    { label: '¿Trabajan en todo el país?', to: 'cobertura' },
+    { label: 'Hable por WhatsApp', to: 'whatsapp' }
+  ];
+
+  var BACK = [{ label: 'Volver al menú', to: 'menu' }];
+  var WA_C = [{ label: 'Hable por WhatsApp', to: 'whatsapp' }];
+  function withBack() { return BACK.slice(); }
+  function waPlusBack() { return WA_C.concat(withBack()); }
+
+  var N = {
+    gestion: {
+      text: 'Te armamos un sistema de gestión a medida: stock, ventas, clientes, turnos y cuentas por cobrar en un solo panel, con reportes en tiempo real. Es el paquete Gestión: desde US$ 900 de implementación + US$ 70/mes de mantenimiento, y en 4 a 6 semanas lo tenés funcionando con tu equipo capacitado.',
+      chips: [{ label: '¿Cómo se paga?', to: 'pago' }, { label: '¿Cuánto tarda?', to: 'tiempo' }].concat(waPlusBack())
+    },
+    sitio: {
+      text: 'El paquete Esencial es un sitio web profesional a medida, con botón directo a WhatsApp y dominio, hosting y email incluidos. Sale desde US$ 350 + US$ 30/mes de mantenimiento y en 2 a 3 semanas está publicado.',
+      chips: [{ label: '¿Cómo se paga?', to: 'pago' }, { label: '¿Cuánto tarda?', to: 'tiempo' }].concat(waPlusBack())
+    },
+    tienda: {
+      text: 'Armamos una tienda online con catálogo, pedidos que llegan directo a tu WhatsApp y cobro con QR, transferencia o tarjeta. Se arma dentro del paquete Completo (desde US$ 1.800 + US$ 120/mes) o se suma como módulo a un sistema de gestión.',
+      chips: [{ label: '¿Cómo se paga?', to: 'pago' }, { label: '¿Cuánto tarda?', to: 'tiempo' }].concat(waPlusBack())
+    },
+    apps: {
+      text: 'Construimos pantallas para cada rol de tu equipo: caja, facturación, comisiones de vendedores, control de horarios. Se desarrolla dentro de un sistema de gestión (paquete Gestión o Completo), adaptado a la forma en que ya trabajás.',
+      chips: [{ label: '¿Cómo se paga?', to: 'pago' }, { label: '¿Cuánto tarda?', to: 'tiempo' }].concat(waPlusBack())
+    },
+    precios: {
+      text: 'Tres paquetes, todos con dominio, hosting, factura con IVA y capacitaciones:\n\n• Esencial — desde US$ 350 + US$ 30/mes (sitio web)\n• Gestión — desde US$ 900 + US$ 70/mes (sistema a medida)\n• Completo — desde US$ 1.800 + US$ 120/mes (todo + tienda online)\n\nEl precio final se define en el diagnóstico, que es gratis.',
+      chips: [{ label: '¿Cómo se paga?', to: 'pago' }].concat(waPlusBack())
+    },
+    pago: {
+      text: 'Se paga 50% al arrancar y 50% a la entrega. Aceptamos transferencia o QR. Siempre con factura electrónica con IVA.',
+      chips: waPlusBack()
+    },
+    tiempo: {
+      text: 'Un sitio web (paquete Esencial) sale en 2 a 3 semanas. Un sistema de gestión, entre 4 y 6 según la complejidad. Después del diagnóstico te pasamos una fecha exacta en la propuesta.',
+      chips: waPlusBack()
+    },
+    diagnostico: {
+      text: 'El diagnóstico son 30 minutos por videollamada o WhatsApp, sin costo ni compromiso. En 48 horas te llega una propuesta escrita, con precios claros.',
+      chips: [{ label: 'Agendar por WhatsApp', to: 'whatsapp' }].concat(withBack())
+    },
+    whatsapp: {
+      text: '¡Perfecto! Con el botón te llevamos directo a nuestro WhatsApp (+595 991 945 969) y ahí te atiende un humano. Si preferís mail, escribinos a forjadigitalpy@gmail.com.',
+      wa: true,
+      chips: withBack()
+    },
+    cobertura: {
+      text: 'Sí, trabajamos con negocios de todo el Paraguay. Todo el proceso es 100% online: el diagnóstico es por videollamada, ves los avances semanales por link, la capacitación es a distancia y el soporte es por WhatsApp. Nuestra base es Encarnación, pero estar en otra ciudad no cambia nada.',
+      chips: waPlusBack()
+    },
+    gracias: {
+      text: '¡Gracias a vos! Cualquier duda que se te ocurra después, acá sigo. Y por WhatsApp te atendemos en el momento.',
+      chips: waPlusBack()
+    },
+    fallback: {
+      text: 'Buena pregunta. Para responderla con precisión conviene hablar con un humano: el diagnóstico de 30 minutos es gratis y en 48 horas tenés una propuesta escrita. ¿Te llevo a WhatsApp o mirás otro tema?',
+      chips: waPlusBack()
+    }
+  };
+
+  function say(text, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      busy = true;
+      var t = addTyping();
+      setTimeout(function () {
+        t.remove();
+        addMsg(rich(text), 'bot');
+        if (opts.wa) addWaBtn();
+        if (opts.chips) addChips(opts.chips);
+        busy = false;
+        resolve();
+      }, 650 + Math.random() * 500);
+    });
+  }
+
+  function sayMenu() { return say('¿Qué te interesa?', { chips: MENU }); }
+  function sayNode(node) { return say(node.text, { wa: node.wa, chips: node.chips }); }
+
+  function choose(it) {
+    if (busy) return;
+    addMsg(rich(it.label), 'user');
+    if (it.to === 'menu') sayMenu();
+    else sayNode(N[it.to] || N.fallback);
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    teaser.classList.remove('show');
+    say('¡Hola! Soy Forja, el asistente virtual.')
+      .then(function () {
+        return say('Trabajamos con negocios de todo el Paraguay, 100% online. Contame qué necesitás y te lo resuelvo acá mismo; si en algún momento preferís hablar con un humano, te paso directo a WhatsApp.');
+      })
+      .then(function () {
+        addChips(MENU);
+      });
+  }
+
+  function norm(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+  var KW = [
+    [/whatsapp|wasap|humano|llamar|escribile|hablar con|charla con/, 'whatsapp'],
+    [/diagnostic|gratis|agenda|cita|presupuesto/, 'diagnostico'],
+    [/precio|costo|cuesta|cuanto sale|valor|tarifa|cuanto me sale|cuanto cuesta/, 'precios'],
+    [/pago|pagar|transferencia|tarjeta|pagopar/, 'pago'],
+    [/todo el pais|otra ciudad|otro lugar|otro departamento|asuncion|chaco|central|cercanias|llegan hasta/, 'cobertura'],
+    [/tarda|tiempo|semana|entrega|plazo|cuando/, 'tiempo'],
+    [/gestion|stock|venta|sistema|clientes|turnos|caja|cuentas/, 'gestion'],
+    [/sitio|web|pagina|landing|blog/, 'sitio'],
+    [/tienda|e-?commerce|online|catalogo|vender/, 'tienda'],
+    [/app|equipo|comision|horario|vendedor/, 'apps'],
+    [/hola|buenas|buen dia|buenos dias|hey/, 'hola'],
+    [/gracias|genial|perfecto|buena|ok/, 'gracias']
+  ];
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v || busy) return;
+    input.value = '';
+    addMsg(rich(v), 'user');
+    var n = norm(v), hit = null;
+    for (var i = 0; i < KW.length; i++) { if (KW[i][0].test(n)) { hit = KW[i][1]; break; } }
+    if (hit === 'hola') sayMenu();
+    else if (hit) sayNode(N[hit]);
+    else sayNode(N.fallback);
+  });
+
+  toggle.addEventListener('click', function () {
+    chat.classList.toggle('open');
+    teaser.classList.remove('show');
+    if (chat.classList.contains('open')) { start(); } else { input.blur(); }
+  });
+  teaser.addEventListener('click', function () {
+    chat.classList.add('open');
+    teaser.classList.remove('show');
+    start();
+  });
+  setTimeout(function () { if (!chat.classList.contains('open') && !started) teaser.classList.add('show'); }, 3500);
+  setTimeout(function () { teaser.classList.remove('show'); }, 14000);
+})();
+</script>
+<!-- ===== Fin chatbot Forja Digital ===== -->
 
 </body>
 </html>
